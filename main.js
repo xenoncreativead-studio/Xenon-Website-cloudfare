@@ -286,6 +286,34 @@
     inp.setAttribute('aria-describedby', el.id);
   });
 
+  /* ---------- Story: pinned scroll intro ---------- */
+  const story = $('#story');
+  if (story) {
+    const N = 5, dots = $$('.story-dots i', story), stNum = $('#stNum'), spCount = $('#spCount');
+    let last = -1, lastN = 0, ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = story.getBoundingClientRect();
+      const total = story.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (total || 1)));
+      const x = p * N;
+      const scene = Math.min(N - 1, Math.floor(x));
+      if (scene !== last) {
+        story.dataset.scene = scene; last = scene;
+        dots.forEach((d, i) => d.classList.toggle('on', i === scene));
+      }
+      if (scene === 2) {
+        const n = Math.max(1, 3 - Math.floor((x - 2) * 3));
+        if (n !== lastN) { stNum.textContent = n; spCount.textContent = n; lastN = n; }
+      }
+    };
+    story.dataset.scene = 0;
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+    requestAnimationFrame(() => story.classList.add('ready'));
+  }
+
   /* ---------- Scroll: progress bar, nav, scroll spy, process line ---------- */
   const nav = $('.nav'), prog = $('#progress'), stepsFill = $('#stepsFill'), stepsEl = $('#steps');
   const spyLinks = $$('[data-spy]');

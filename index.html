@@ -56,6 +56,77 @@
   </header>
 
   <main id="main">
+
+    <!-- STORY: pinned scroll intro (the hook) -->
+    <section class="story" id="story" aria-label="Introduction">
+      <div class="story-pin">
+        <div class="glow glow-hero" aria-hidden="true"></div>
+        <div class="wrap story-in">
+          <div class="story-text">
+            <div class="st" data-s="0">
+              <p class="st-big">Stop scrolling.</p>
+              <p class="st-sub st-late">Good. You just gave us three seconds.<br>That's all any ad ever gets.</p>
+              <p class="st-tip">Try touching the X, or tap a blue electron.</p>
+            </div>
+            <div class="st" data-s="1">
+              <p class="st-kicker">Every day</p>
+              <h2 class="st-h">Your customers scroll past hundreds of ads.</h2>
+              <p class="st-sub">Fast thumbs. Short attention. A feed that never ends.</p>
+            </div>
+            <div class="st" data-s="2">
+              <p class="st-kicker">The problem</p>
+              <h2 class="st-h">Most ads lose them in <span class="st-num" id="stNum">3</span> seconds.</h2>
+              <p class="st-sub">No hook, no reason to stay. One flick and they're gone.</p>
+            </div>
+            <div class="st" data-s="3">
+              <p class="st-kicker">What works</p>
+              <h2 class="st-h">The ads that win feel real and get to the point.</h2>
+              <p class="st-sub">A real-looking face. A hook in the first second. Your product doing its job.</p>
+            </div>
+            <div class="st" data-s="4">
+              <p class="st-kicker">That's what we make</p>
+              <h2 class="st-h">Meet Xenon, your AI creative studio.</h2>
+              <p class="st-sub">We turn your product into UGC-style videos, product videos and images that stop the scroll and sell. No studio, no crew, no shoot.</p>
+              <div class="cta-row">
+                <a class="btn magnet" href="#work">See what we make</a>
+                <a class="btn btn-ghost magnet" href="#contact">Get ideas for your product</a>
+              </div>
+              <p class="st-tip">Tap a blue electron to learn more.</p>
+            </div>
+          </div>
+
+          <div class="story-phone" aria-hidden="true">
+            <div class="phone-float">
+              <div class="screen st-screen">
+                <div class="sp sp-0"><span class="sp-pause"><i></i><i></i></span></div>
+                <div class="sp sp-1"><div class="feed">
+                  <img src="01-talking-head.webp" alt=""><img src="08-lifestyle.webp" alt=""><img src="02-problem-solution.webp" alt=""><img src="10-static-ad.webp" alt=""><img src="04-unboxing.webp" alt=""><img src="07-packshot.webp" alt="">
+                  <img src="01-talking-head.webp" alt=""><img src="08-lifestyle.webp" alt=""><img src="02-problem-solution.webp" alt=""><img src="10-static-ad.webp" alt=""><img src="04-unboxing.webp" alt=""><img src="07-packshot.webp" alt="">
+                </div></div>
+                <div class="sp sp-2"><img src="05-product-demo.webp" alt=""><span class="sp-count" id="spCount">3</span><span class="sp-swipe">↑</span></div>
+                <div class="sp sp-3"><img src="01-talking-head.webp" alt=""><p class="cap">I've tried three serums this year. This is the one I kept.</p></div>
+                <div class="sp sp-4"><div class="sp-grid"><img src="03-before-after.webp" alt=""><img src="09-in-hand.webp" alt=""><img src="06-routine.webp" alt=""><img src="11-carousel.webp" alt=""></div><img class="sp-logo" src="logo.svg" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="ehit" id="ehitA" data-e="0" aria-label="Why the name Xenon?" hidden><span class="ehit-tag">Why Xenon?</span></button>
+        <button type="button" class="ehit" id="ehitB" data-e="1" aria-label="How AI creators work" hidden><span class="ehit-tag">AI creators</span></button>
+        <div class="epanel" id="epanel" role="dialog" aria-modal="true" aria-labelledby="epTitle" hidden>
+          <button type="button" class="ep-close" id="epClose" aria-label="Close">✕</button>
+          <p class="st-kicker" id="epKicker"></p>
+          <h2 class="ep-title" id="epTitle"></h2>
+          <p class="ep-body" id="epBody"></p>
+          <div class="ep-actions">
+            <a class="btn btn-sm" id="epCta" href="#work"></a>
+            <button type="button" class="btn btn-ghost btn-sm" id="epNext"></button>
+          </div>
+        </div>
+        <div class="story-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="story-hint" aria-hidden="true">Keep scrolling <span>↓</span></p>
+        <a class="story-skip" href="#hero">Skip intro</a>
+      </div>
+    </section>
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="glow glow-hero" aria-hidden="true"></div>
@@ -65,7 +136,7 @@
         <div class="hero-copy">
           <p class="eyebrow enter" style="--d:0">AI creative studio</p>
           <h1 class="enter" style="--d:1">We turn your product into <span class="swap" id="heroSwap"><em>videos</em></span> and images that sell.</h1>
-          <p class="lede enter" style="--d:2">Xenon is an AI creative studio. We make product videos, UGC-style reels and product images for DTC brands and growing businesses, with no studio, crew or shoot.</p>
+          <p class="lede enter" style="--d:2">UGC-style videos, product videos and product images, made with AI for brands in the US, Europe and worldwide. No studio, no crew, no shoot.</p>
           <div class="cta-row enter" style="--d:3">
             <a class="btn magnet" href="#contact">Get ideas for your product</a>
             <a class="btn btn-ghost magnet" href="#work">See what we make</a>
@@ -123,7 +194,38 @@
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#formats" aria-label="Scroll to next section"><span></span></a>
+      <a class="scroll-cue" href="#intro" aria-label="Scroll to next section"><span></span></a>
+    </section>
+
+    <!-- INTRO: who we are, after the hook -->
+    <section class="sec intro" id="intro">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="split">Your product in, ready-to-run ads out.</h2>
+          <p class="sub">Three steps, all online. You never have to ship a sample or book a shoot.</p>
+        </div>
+        <ol class="flow cards cards-3">
+          <li class="card reveal">
+            <span class="flow-n">01</span>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg></div>
+            <h3>You send your product</h3>
+            <p>A few photos or a link to your product page. No samples to ship.</p>
+          </li>
+          <li class="card reveal">
+            <span class="flow-n">02</span>
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></div>
+            <h3>We create it with AI</h3>
+            <p>Hooks, scripts, AI creators, voiceovers and product shots, edited by people who know ads.</p>
+          </li>
+          <li class="card reveal">
+            <span class="flow-n">03</span>
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="m10 10.5 4 1.5-4 1.5z" class="f"/></svg></div>
+            <h3>You get ads ready to run</h3>
+            <p>Videos and images in 9:16, 4:5 and 1:1, ready for Reels, TikTok, feeds and Shorts.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- FORMATS (replaces the scrolling strip) -->
@@ -452,7 +554,9 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="data.js"></script>
   <script src="main.js"></script>
+  <script src="xenon-gl.js"></script>
 </body>
 </html>
