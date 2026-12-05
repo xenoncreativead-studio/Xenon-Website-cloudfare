@@ -397,7 +397,7 @@
         </div>
         <form class="brief card reveal" id="brief" novalidate>
           <h3>Build your brief</h3>
-          <p class="brief-sub">Takes 30 seconds. It opens an email to us, ready to send.</p>
+          <p class="brief-sub">Takes 30 seconds. Send it by Gmail, WhatsApp or email.</p>
           <label class="field">
             <span>Brand name</span>
             <input type="text" name="brand" autocomplete="organization" placeholder="e.g. Northwind Skincare" required>
@@ -426,7 +426,17 @@
               <label><input type="checkbox" name="need" value="Ad creatives"><span>Ad creatives</span></label>
             </div>
           </fieldset>
-          <button type="submit" class="btn btn-block magnet">Email this brief</button>
+          <button type="submit" class="btn btn-block magnet">Send this brief</button>
+          <div class="brief-send" id="briefSend" hidden>
+            <p class="bs-title">How would you like to send it?</p>
+            <div class="bs-grid">
+              <a class="bs-opt" id="bsGmail" href="#" target="_blank" rel="noopener">Gmail</a>
+              <a class="bs-opt" id="bsWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="bs-opt" id="bsMail" href="#">Email app</a>
+              <button type="button" class="bs-opt" id="bsCopy">Copy brief</button>
+            </div>
+            <p class="bs-note" id="bsNote" role="status" aria-live="polite"></p>
+          </div>
         </form>
       </div>
     </section>

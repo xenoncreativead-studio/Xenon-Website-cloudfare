@@ -258,7 +258,25 @@
       `Needs: ${fd.getAll('need').join(', ') || 'Not sure yet'}`
     ].join('\n');
     const to = isPh(c.email) ? '' : c.email;
-    location.href = `mailto:${to}?subject=${encodeURIComponent('Ad brief: ' + fd.get('brand'))}&body=${encodeURIComponent(body)}`;
+    const subj = 'Brief: ' + fd.get('brand');
+    const enc = encodeURIComponent;
+    const wa = String(c.whatsapp || '').replace(/\D/g, '');
+    const opts = $('#briefSend');
+    $('#bsGmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subj)}&body=${enc(body)}`;
+    $('#bsMail').href = `mailto:${to}?subject=${enc(subj)}&body=${enc(body)}`;
+    const waBtn = $('#bsWa');
+    if (wa) waBtn.href = `https://wa.me/${wa}?text=${enc('Hi Xenon, here is my brief:\n' + body)}`; else waBtn.hidden = true;
+    $('#bsCopy').onclick = async () => {
+      const txt = `To: ${to}\nSubject: ${subj}\n\n${body}`;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {
+        const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      $('#bsNote').textContent = `Copied. Paste it into an email to ${to}.`;
+    };
+    $('#bsNote').textContent = '';
+    opts.hidden = false;
+    opts.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    $('#bsGmail').focus({ preventScroll: true });
   });
   $$('#brief input[type="text"]').forEach(inp => inp.addEventListener('input', () => {
     inp.closest('.field').classList.remove('bad'); inp.removeAttribute('aria-invalid');
