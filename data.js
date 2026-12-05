@@ -15,7 +15,7 @@
  */
 window.XENON = {
   contact: {
-    email: "xenon.creative.ad@gmail.com",         // e.g. "hello@yourdomain.com"
+    email: "enquiry@xenonstudios.in",         // e.g. "hello@yourdomain.com"
     whatsapp: "+91 79001 73200",
     whatsappLabel: "Message us",       // shown instead of the number; set to "" to show the number
     instagram: "@xenoncreate",             // e.g. "@xenon.ads"
